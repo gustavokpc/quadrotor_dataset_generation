@@ -1,7 +1,9 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
-generated_datasets/
+bebop2_casadi/generated_datasets/
+data/original_datasets/*.npz
+visualization/html/
+visualization/plots/
 **/_work/
-*.npz
 *.npy

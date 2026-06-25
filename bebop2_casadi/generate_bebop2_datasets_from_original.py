@@ -36,6 +36,8 @@ SOURCE_DATASETS = {
     "train": "hover_dataset_train.npz",
     "full": "hover_dataset.npz",
 }
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SOURCE_ROOT = REPOSITORY_ROOT / "data" / "original_datasets"
 DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parent / "generated_datasets"
 
 STATE_KEYS = ("dx", "dy", "dz", "vx", "vy", "vz", "phi", "theta", "psi", "p", "q", "r")
@@ -295,7 +297,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--source-root",
         type=Path,
-        default=Path("/home/gustavokpc/Documents/ESTAG/LNN_estag/LNN_behavioural_cloning_quadrotor/datasets"),
+        default=DEFAULT_SOURCE_ROOT,
     )
     parser.add_argument(
         "--output-root",

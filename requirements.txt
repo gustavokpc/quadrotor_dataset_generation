@@ -1,0 +1,8 @@
+casadi
+numpy
+joblib
+matplotlib
+plotly
+scipy
+jupyter
+notebook

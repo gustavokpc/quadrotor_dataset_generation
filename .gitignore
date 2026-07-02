@@ -2,8 +2,12 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 bebop2_casadi/generated_datasets/
+generated_datasets/
 data/original_datasets/*.npz
 visualization/html/
 visualization/plots/
+rpm_cmd_comparison_three_way_terminal_control/
+rpm_cmd_comparison_val_bebop2_vs_full/
+rpm_obs_comparison_val_bebop2_vs_full/
 **/_work/
 *.npy

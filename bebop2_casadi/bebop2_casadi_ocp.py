@@ -414,6 +414,7 @@ def solve_ocp(
     opti.subject_to(x[0:12, 0] == boundary.initial)
     opti.subject_to(x[12:16, 0] == boundary.utau0)
     opti.subject_to(x[0:12, -1] == boundary.final)
+    opti.subject_to(x[12:16, -1] == u[:, -1]) # ADD THIS TO ENSURE FINAL UTau MATCHES FINAL CONTROL INPUT
 
     smoothing_sum = 0.0
     for k in range(n - 1):

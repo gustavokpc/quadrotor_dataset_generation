@@ -39,6 +39,7 @@ SOURCE_DATASETS = {
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE_ROOT = REPOSITORY_ROOT / "data" / "original_datasets"
 DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parent / "generated_datasets"
+BEBOP2_TAU = Bebop2Params().tau
 
 STATE_KEYS = ("dx", "dy", "dz", "vx", "vy", "vz", "phi", "theta", "psi", "p", "q", "r")
 FINAL_KEYS = ("dxn", "dyn", "dzn", "vxn", "vyn", "vzn", "phin", "thetan", "psin", "pn", "qn", "rn")
@@ -91,7 +92,7 @@ def make_params(source: dict[str, np.ndarray | float | int], idx: int) -> Bebop2
         epsilon=float(np.asarray(source["epsilon"])[idx]),
         omega_min=float(source["omega_min"]) if source.get("omega_min") is not None else 5000.0,
         omega_max=float(source["omega_max"]) if source.get("omega_max") is not None else 10000.0,
-        tau=float(source["tau"]) if source.get("tau") is not None else 0.06,
+        tau=BEBOP2_TAU,
         maxphi=float(source["maxphi"]) if source.get("maxphi") is not None else 80.0 * np.pi / 180.0,
         maxtheta=float(source["maxtheta"]) if source.get("maxtheta") is not None else 80.0 * np.pi / 180.0,
         mx_ext=float(np.asarray(source["Mx_ext"])[idx]),
@@ -209,7 +210,7 @@ def split_constants(source: dict[str, np.ndarray | float | int]) -> dict[str, ob
         epsilon=float(np.asarray(source["epsilon"])[0]),
         omega_min=float(source["omega_min"]) if source.get("omega_min") is not None else 5000.0,
         omega_max=float(source["omega_max"]) if source.get("omega_max") is not None else 10000.0,
-        tau=float(source["tau"]) if source.get("tau") is not None else 0.06,
+        tau=BEBOP2_TAU,
         maxphi=float(source["maxphi"]) if source.get("maxphi") is not None else 80.0 * np.pi / 180.0,
         maxtheta=float(source["maxtheta"]) if source.get("maxtheta") is not None else 80.0 * np.pi / 180.0,
     )

@@ -121,7 +121,7 @@ class Bebop2Params:
     izz: float = 0.003340
     omega_max: float = 10000.0
     omega_min: float = 5000.0
-    tau: float = 0.06
+    tau: float = 0.03
     mx_ext: float = 0.0
     my_ext: float = 0.0
     mz_ext: float = 0.0

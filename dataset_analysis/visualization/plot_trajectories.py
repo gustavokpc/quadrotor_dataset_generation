@@ -9,10 +9,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ORIGINAL = REPOSITORY_ROOT / "data" / "original_datasets" / "hover_dataset.npz"
-DEFAULT_GENERATED = REPOSITORY_ROOT / "bebop2_casadi" / "generated_datasets" / "hover_dataset.npz"
-DEFAULT_OUTPUT_DIR = REPOSITORY_ROOT / "visualization" / "plots"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_ORIGINAL = REPOSITORY_ROOT / "datasets" / "original_datasets" / "hover_dataset.npz"
+DEFAULT_GENERATED = REPOSITORY_ROOT / "datasets" / "datasets_bebop2" / "hover_dataset.npz"
+DEFAULT_OUTPUT_DIR = REPOSITORY_ROOT / "dataset_analysis" / "results" / "visualization_plots"
 
 
 def load_dataset(path: Path) -> np.lib.npyio.NpzFile:

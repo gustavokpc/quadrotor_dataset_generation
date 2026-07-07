@@ -1,9 +1,9 @@
 """Generate Bebop2 hover datasets using the old Bebop1 dataset conditions.
 
 This script reads the original AMPL/SNOPT datasets, keeps the same trajectory
-order, initial states, final states, initial rotor states, external moments,
-and OCP settings, then resolves each trajectory with the Bebop2 CasADi/IPOPT
-dynamics.
+order, initial states, final states, initial rotor states, and external
+moments, then resolves each trajectory with the Bebop2 CasADi/IPOPT dynamics.
+OCP and vehicle parameters come from Bebop2Params.
 
 The output datasets contain the fields required by the existing SL training
 pipeline: dx..r, Mx_ext/My_ext/Mz_ext, omega, u, t/timegrid, dt, tf, Success,
@@ -37,9 +37,8 @@ SOURCE_DATASETS = {
     "full": "hover_dataset.npz",
 }
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SOURCE_ROOT = REPOSITORY_ROOT / "data" / "original_datasets"
-DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parent / "generated_datasets"
-BEBOP2_TAU = Bebop2Params().tau
+DEFAULT_SOURCE_ROOT = REPOSITORY_ROOT / "datasets" / "original_datasets"
+DEFAULT_OUTPUT_ROOT = REPOSITORY_ROOT / "datasets" / "datasets_bebop2"
 
 STATE_KEYS = ("dx", "dy", "dz", "vx", "vy", "vz", "phi", "theta", "psi", "p", "q", "r")
 FINAL_KEYS = ("dxn", "dyn", "dzn", "vxn", "vyn", "vzn", "phin", "thetan", "psin", "pn", "qn", "rn")
@@ -67,34 +66,17 @@ def configure_thread_env() -> None:
     os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
 
 
-def scalar_or_row(data: np.lib.npyio.NpzFile, key: str, idx: int):
-    value = data[key]
-    if value.shape == ():
-        return value.item()
-    return value[idx].item() if value.ndim == 1 else value[idx]
-
-
 def load_source_conditions(source_path: Path) -> dict[str, np.ndarray | float | int]:
     with np.load(source_path, allow_pickle=True) as data:
         count = int(data["Success"].shape[0])
         payload: dict[str, np.ndarray | float | int] = {"count": count}
-        for key in INITIAL_KEYS + FINAL_KEYS + ("Mx_ext", "My_ext", "Mz_ext", "epsilon", "n", "utau0", "tf"):
+        for key in INITIAL_KEYS + FINAL_KEYS + ("Mx_ext", "My_ext", "Mz_ext", "utau0"):
             payload[key] = np.asarray(data[key])
-        for key in ("omega_min", "omega_max", "maxphi", "maxtheta", "tau", "g", "tn"):
-            payload[key] = data[key].item() if key in data.files else None
     return payload
 
 
 def make_params(source: dict[str, np.ndarray | float | int], idx: int) -> Bebop2Params:
     return Bebop2Params(
-        n=int(np.asarray(source["n"])[idx]),
-        g=float(source["g"]) if source.get("g") is not None else 9.81,
-        epsilon=float(np.asarray(source["epsilon"])[idx]),
-        omega_min=float(source["omega_min"]) if source.get("omega_min") is not None else 5000.0,
-        omega_max=float(source["omega_max"]) if source.get("omega_max") is not None else 10000.0,
-        tau=BEBOP2_TAU,
-        maxphi=float(source["maxphi"]) if source.get("maxphi") is not None else 80.0 * np.pi / 180.0,
-        maxtheta=float(source["maxtheta"]) if source.get("maxtheta") is not None else 80.0 * np.pi / 180.0,
         mx_ext=float(np.asarray(source["Mx_ext"])[idx]),
         my_ext=float(np.asarray(source["My_ext"])[idx]),
         mz_ext=float(np.asarray(source["Mz_ext"])[idx]),
@@ -105,8 +87,7 @@ def make_boundary(source: dict[str, np.ndarray | float | int], idx: int):
     initial = np.asarray([np.asarray(source[key])[idx] for key in INITIAL_KEYS], dtype=float)
     final = np.asarray([np.asarray(source[key])[idx] for key in FINAL_KEYS], dtype=float)
     utau0 = np.asarray(source["utau0"])[idx].astype(float)
-    tn_guess = float(np.asarray(source["tf"])[idx]) if "tf" in source else 2.0
-    return make_boundary_conditions(initial=initial, final=final, utau0=utau0, tn_guess=tn_guess)
+    return make_boundary_conditions(initial=initial, final=final, utau0=utau0)
 
 
 def solve_one(idx: int, source: dict[str, np.ndarray | float | int], ipopt_max_iter: int) -> tuple[int, dict[str, object]]:
@@ -204,16 +185,8 @@ def format_duration(seconds: float) -> str:
     return f"{secs}s"
 
 
-def split_constants(source: dict[str, np.ndarray | float | int]) -> dict[str, object]:
-    params = Bebop2Params(
-        n=int(np.asarray(source["n"])[0]),
-        epsilon=float(np.asarray(source["epsilon"])[0]),
-        omega_min=float(source["omega_min"]) if source.get("omega_min") is not None else 5000.0,
-        omega_max=float(source["omega_max"]) if source.get("omega_max") is not None else 10000.0,
-        tau=BEBOP2_TAU,
-        maxphi=float(source["maxphi"]) if source.get("maxphi") is not None else 80.0 * np.pi / 180.0,
-        maxtheta=float(source["maxtheta"]) if source.get("maxtheta") is not None else 80.0 * np.pi / 180.0,
-    )
+def split_constants() -> dict[str, object]:
+    params = Bebop2Params()
     return {
         "dynamics_model": "bebop2_quadrotor_sim_matlab",
         "Ixx": params.ixx,
@@ -251,7 +224,7 @@ def generate_split(args: argparse.Namespace, split: str) -> None:
     count = int(source["count"])
     if args.limit is not None:
         count = min(count, args.limit)
-    n = int(np.asarray(source["n"])[0])
+    n = Bebop2Params().n
     len_traj = 2 * n - 1
     arrays = prepare_work_arrays(work_dir, count, len_traj)
     completed = ensure_memmap(completed_path, (count,), np.bool_)
@@ -287,7 +260,7 @@ def generate_split(args: argparse.Namespace, split: str) -> None:
         )
 
     print(f"[{split}] writing dataset {output_path}")
-    save_npz_from_work(work_dir, output_path, compressed=args.compressed, constants=split_constants(source))
+    save_npz_from_work(work_dir, output_path, compressed=args.compressed, constants=split_constants())
     if not args.keep_work:
         shutil.rmtree(work_dir)
     print(f"[{split}] done")

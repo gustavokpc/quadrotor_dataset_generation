@@ -1,0 +1,15 @@
+{
+  "source_dataset": "datasets/original_datasets/hover_dataset.npz",
+  "source_index": 73965,
+  "output_npz": "dataset_analysis/results/time_priority_same_trajectory_bebop2/bebop2_same_trajectory_epsilon_0_time_priority.npz",
+  "epsilon": 0.0,
+  "objective_formula": "epsilon * smoothing_term + (1 - epsilon) * tf",
+  "tau": 0.03,
+  "success": true,
+  "status": "Solve_Succeeded",
+  "tf": 1.0975909174862697,
+  "objective": 1.0975909174862697,
+  "solve_seconds": 26.43582495100054,
+  "max_initial_diff": 0.0,
+  "max_final_diff": 0.0
+}

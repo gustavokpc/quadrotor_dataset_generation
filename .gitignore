@@ -3,6 +3,5 @@ __pycache__/
 .venv/
 datasets/original_datasets/*.npz
 datasets/datasets_bebop2/*.npz
-dataset_analysis/results/
 **/_work/
 *.npy

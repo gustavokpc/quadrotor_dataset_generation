@@ -1,0 +1,51 @@
+{
+  "png": "/home/gustavokpc/Documents/ESTAG/quadrotor_dataset_generation/dataset_analysis/results/same_trajectory_three_datasets/commanded_rpm_same_trajectory_three_datasets.png",
+  "html": "/home/gustavokpc/Documents/ESTAG/quadrotor_dataset_generation/dataset_analysis/results/same_trajectory_three_datasets/same_trajectory_three_datasets_3d.html",
+  "datasets": [
+    {
+      "label": "Original",
+      "path": "datasets/original_datasets/hover_dataset.npz",
+      "index": 73965,
+      "success": true
+    },
+    {
+      "label": "Bebop2 corrected",
+      "path": "datasets/datasets_bebop2/hover_dataset_test_bebop2_corrected.npz",
+      "index": 88,
+      "success": true
+    },
+    {
+      "label": "Bebop2 tau=0.03",
+      "path": "datasets/datasets_bebop2/hover_dataset_test_bebop2_tau_0.03.npz",
+      "index": 158,
+      "success": true
+    }
+  ],
+  "max_boundary_diff": 0.0,
+  "boundary_keys_checked": [
+    "dx0",
+    "dy0",
+    "dz0",
+    "vx0",
+    "vy0",
+    "vz0",
+    "phi0",
+    "theta0",
+    "psi0",
+    "p0",
+    "q0",
+    "r0",
+    "dxn",
+    "dyn",
+    "dzn",
+    "vxn",
+    "vyn",
+    "vzn",
+    "phin",
+    "thetan",
+    "psin",
+    "pn",
+    "qn",
+    "rn"
+  ]
+}

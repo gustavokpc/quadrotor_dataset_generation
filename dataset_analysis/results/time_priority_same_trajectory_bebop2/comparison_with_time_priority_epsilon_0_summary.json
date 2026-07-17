@@ -1,0 +1,42 @@
+{
+  "outputs": {
+    "new_solution_npz": "dataset_analysis/results/time_priority_same_trajectory_bebop2/bebop2_same_trajectory_epsilon_0_time_priority.npz",
+    "rpm_plot": "dataset_analysis/results/time_priority_same_trajectory_bebop2/commanded_rpm_with_time_priority_epsilon_0.png",
+    "static_3d_plot": "dataset_analysis/results/time_priority_same_trajectory_bebop2/trajectory_3d_with_time_priority_epsilon_0.png",
+    "interactive_3d_html": "dataset_analysis/results/time_priority_same_trajectory_bebop2/trajectory_3d_with_time_priority_epsilon_0.html"
+  },
+  "trajectories": [
+    {
+      "label": "Original",
+      "path": "datasets/original_datasets/hover_dataset.npz",
+      "idx": 73965,
+      "tf": 1.5050150416838806,
+      "epsilon": 1.0,
+      "success": true
+    },
+    {
+      "label": "Bebop2 corrected",
+      "path": "datasets/datasets_bebop2/hover_dataset_test_bebop2_corrected.npz",
+      "idx": 88,
+      "tf": 1.518685012657369,
+      "epsilon": 1.0,
+      "success": true
+    },
+    {
+      "label": "Bebop2 tau=0.03",
+      "path": "datasets/datasets_bebop2/hover_dataset_test_bebop2_tau_0.03.npz",
+      "idx": 158,
+      "tf": 1.450236073835558,
+      "epsilon": 1.0,
+      "success": true
+    },
+    {
+      "label": "Bebop2 time-priority eps=0",
+      "path": "dataset_analysis/results/time_priority_same_trajectory_bebop2/bebop2_same_trajectory_epsilon_0_time_priority.npz",
+      "idx": null,
+      "tf": 1.0975909174862697,
+      "epsilon": 0.0,
+      "success": true
+    }
+  ]
+}

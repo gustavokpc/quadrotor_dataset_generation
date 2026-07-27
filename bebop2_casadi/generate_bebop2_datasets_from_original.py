@@ -223,6 +223,7 @@ def split_constants(source: dict[str, np.ndarray | float | int]) -> dict[str, ob
         "g": params.g,
         "mass": params.mass,
         "tau": params.tau,
+        "rotor_yaw_sign": params.rotor_yaw_sign,
         "omega_min": params.omega_min,
         "omega_max": params.omega_max,
         "maxphi": params.maxphi,

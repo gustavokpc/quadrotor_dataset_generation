@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Mapping
+from typing import Mapping, Sequence
 
 import numpy as np
 
@@ -119,11 +119,11 @@ class Bebop2Params:
     ixx: float = 0.001920
     iyy: float = 0.001850
     izz: float = 0.003340
-    omega_max: float = 10000.0
+    omega_max: float = 10000.0  # CHANGE HERE FOR 10500
     omega_min: float = 5000.0
     tau: float = 0.04
     mx_ext: float = 0.0
-    my_ext: float = 0.0
+    my_ext: float = 0.0 
     mz_ext: float = 0.0
     maxphi: float = 80.0 * np.pi / 180.0
     maxtheta: float = 80.0 * np.pi / 180.0
@@ -394,6 +394,7 @@ def solve_ocp(
     params: Bebop2Params | None = None,
     ipopt_options: Mapping[str, object] | None = None,
     initial_guess: Mapping[str, np.ndarray | float] | None = None,
+    final_state_indices: Sequence[int] | None = None,
 ) -> dict[str, np.ndarray | float | bool | str]:
     params = Bebop2Params() if params is None else params
     n = params.n
@@ -413,7 +414,13 @@ def solve_ocp(
 
     opti.subject_to(x[0:12, 0] == boundary.initial)
     opti.subject_to(x[12:16, 0] == boundary.utau0)
-    opti.subject_to(x[0:12, -1] == boundary.final)
+    if final_state_indices is None:
+        opti.subject_to(x[0:12, -1] == boundary.final)
+    else:
+        final_indices = np.asarray(final_state_indices, dtype=int).reshape(-1)
+        if final_indices.size == 0 or np.any(final_indices < 0) or np.any(final_indices >= 12):
+            raise ValueError("final_state_indices must contain state indices in 0..11.")
+        opti.subject_to(x[final_indices, -1] == boundary.final[final_indices])
     opti.subject_to(x[12:16, -1] == u[:, -1]) # ADD THIS TO ENSURE FINAL UTau MATCHES FINAL CONTROL INPUT
 
     smoothing_sum = 0.0

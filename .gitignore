@@ -10,5 +10,7 @@ visualization/plots/
 rpm_cmd_comparison_three_way_terminal_control/
 rpm_cmd_comparison_val_bebop2_vs_full/
 rpm_obs_comparison_val_bebop2_vs_full/
+datasets/original_datasets/*.npz
+datasets/datasets_bebop2/*.npz
 **/_work/
 *.npy

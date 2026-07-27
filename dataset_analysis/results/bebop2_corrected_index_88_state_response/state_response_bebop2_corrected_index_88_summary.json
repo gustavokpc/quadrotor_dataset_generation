@@ -1,0 +1,40 @@
+{
+  "dataset": "datasets/datasets_bebop2/hover_dataset_test_bebop2_corrected.npz",
+  "trajectory_index": 88,
+  "dataset_tf": 1.518685012657369,
+  "simulation_t_end": 5.0,
+  "simulation_dt": 0.002,
+  "dynamics_tau_used": 0.06,
+  "outputs": {
+    "state_response_hold_last_command": "dataset_analysis/results/bebop2_corrected_index_88_state_response/state_response_bebop2_corrected_index_88_hold_last_command.png",
+    "dataset_states_only": "dataset_analysis/results/bebop2_corrected_index_88_state_response/dataset_states_bebop2_corrected_index_88.png"
+  },
+  "initial_state": {
+    "dx0": 1.80841242269434,
+    "dy0": 0.25662944678027266,
+    "dz0": 0.01762849558940749,
+    "vx0": 0.3002033076200261,
+    "vy0": -0.48599206248157684,
+    "vz0": -0.13508582572363453,
+    "phi0": 0.18377358671664398,
+    "theta0": 0.40555105315726253,
+    "psi0": 0.9577949477531743,
+    "p0": -0.5897142595783156,
+    "q0": -0.5287622581142304,
+    "r0": -0.5825868602125024
+  },
+  "final_dataset_state": {
+    "dxn": 0.0,
+    "dyn": 0.0,
+    "dzn": 0.0,
+    "vxn": 0.0,
+    "vyn": 0.0,
+    "vzn": 0.0,
+    "phin": 0.0,
+    "thetan": 0.0,
+    "psin": 0.0,
+    "pn": 0.0,
+    "qn": 0.0,
+    "rn": 0.0
+  }
+}

@@ -9,10 +9,10 @@ import numpy as np
 import plotly.graph_objects as go
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ORIGINAL = REPOSITORY_ROOT / "data" / "original_datasets" / "hover_dataset.npz"
-DEFAULT_GENERATED = REPOSITORY_ROOT / "bebop2_casadi" / "generated_datasets" / "hover_dataset.npz"
-DEFAULT_OUTPUT_DIR = REPOSITORY_ROOT / "visualization" / "html"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_ORIGINAL = REPOSITORY_ROOT / "datasets" / "original_datasets" / "hover_dataset.npz"
+DEFAULT_GENERATED = REPOSITORY_ROOT / "datasets" / "datasets_bebop2" / "hover_dataset.npz"
+DEFAULT_OUTPUT_DIR = REPOSITORY_ROOT / "dataset_analysis" / "results" / "visualization_html"
 
 
 def load_dataset(path: Path) -> np.lib.npyio.NpzFile:

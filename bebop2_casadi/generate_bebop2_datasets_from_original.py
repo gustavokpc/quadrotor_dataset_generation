@@ -39,7 +39,7 @@ SOURCE_DATASETS = {
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 # DEFAULT_SOURCE_ROOT = REPOSITORY_ROOT / "data" / "original_datasets"
 DEFAULT_SOURCE_ROOT = REPOSITORY_ROOT / "../autonomous_landing_tudor_2/Simulation/datasets"
-DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parent / "generated_datasets_tau_0.03"
+DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parent / "generated_datasets_correct_yaw_sign_tau_001"
 BEBOP2_TAU = Bebop2Params().tau
 
 STATE_KEYS = ("dx", "dy", "dz", "vx", "vy", "vz", "phi", "theta", "psi", "p", "q", "r")
@@ -79,9 +79,9 @@ def load_source_conditions(source_path: Path) -> dict[str, np.ndarray | float | 
 
 def make_params(source: dict[str, np.ndarray | float | int], idx: int) -> Bebop2Params:
     return Bebop2Params(
-        n=int(np.asarray(source["n"])[idx]),
+        # n=int(np.asarray(source["n"])[idx]),
         g=float(source["g"]) if source.get("g") is not None else 9.81,
-        epsilon=float(np.asarray(source["epsilon"])[idx]),
+        # epsilon=float(np.asarray(source["epsilon"])[idx]),
         omega_min=float(source["omega_min"]) if source.get("omega_min") is not None else 5000.0,
         omega_max=float(source["omega_max"]) if source.get("omega_max") is not None else 10000.0,
         tau=BEBOP2_TAU,
